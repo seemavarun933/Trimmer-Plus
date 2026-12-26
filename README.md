@@ -1,36 +1,38 @@
-# Trimmer-Plus (Chrome Extension)
+# ✂️ Trimmer-Plus
 
-**Trimmer-Plus** is a Manifest V3 Chrome Extension that lets you **trim YouTube videos (30s–180s)** and **explain difficult English live captions in real-time** — **simultaneously** inside one Chrome Side Panel.
+**YouTube Trimmer + Live Explainer Chrome Extension**
 
-## Features
+Trimmer-Plus lets you trim YouTube videos and get live AI-style explanations while you watch — all inside Chrome Side Panel. No downloads, no re-uploads.
 
-### 1. Video Trimmer (Tab 1)
-- Displays the current YouTube **Video Title**, **Thumbnail**, **Current Time**, and **Total Duration**.
-- Set **Start Time (`MM:SS`)** and **End Time (`MM:SS`)** using text inputs, **Set Current as Start / End** buttons, or range sliders.
-- Enforces **30 seconds minimum** and **180 seconds (3 minutes) maximum** with live warnings.
-- **Preview Clip**: Seeks and plays only the selected range.
-- **TRIM & DOWNLOAD**: Seeks to Start Time, captures video + audio via `MediaRecorder` + `<canvas>`, and auto-downloads as `.mp4` or `.webm`.
-- **My Clips History**: Stores the last 5 trimmed clips in `chrome.storage.local`.
-
-### 2. Live Captions Explainer (Tab 2)
-- Independent **START / STOP** toggle that runs simultaneously with the Video Trimmer.
-- Captures YouTube live captions in real-time (and enables CC automatically if turned off).
-- Detects difficult/academic/technical English terminology and displays **Word — Simple Meaning — Example**.
-- **Save to My Dictionary**: Save words to `chrome.storage.local`, search them, and delete them anytime.
+🌐 **Live Demo:** https://teal-aggie-81.tiiny.site
+💻 **GitHub:** https://github.com/seemavarun933/Trimmer-Plus
 
 ---
 
-## How to Load in Google Chrome (Developer Mode)
+## ✨ Features
 
-1. Open Google Chrome and go to `chrome://extensions/`.
-2. Enable **Developer mode** using the toggle in the top-right corner.
-3. Click **Load unpacked**.
-4. Select the **`Trimmer-Plus`** folder (`c:\Users\ADMIN\OneDrive\Desktop\Trimmer-Plus`).
-5. Open any YouTube video (`https://www.youtube.com/watch?v=...`).
-6. Click the **Trimmer-Plus** extension icon in the toolbar and click **Open Trimmer-Plus Side Panel**.
+- **🎬 Video Trimmer** - Set start & end time and play only that part
+- **🤖 Live Explainer** - Ask questions about the video while watching
+- **📌 Side Panel** - Works side-by-side with YouTube, no tab switching
+- **⚡ Fast & Lightweight** - Pure HTML, CSS & JavaScript, no heavy libraries
+- **🎨 Clean UI** - Simple red & white modern design
 
-## How to Upload to the Chrome Web Store Developer Portal
+## 🚀 How to Install (Chrome)
 
-1. Use the packaged **`Trimmer-Plus.zip`** file located in the `Trimmer-Plus` folder (it contains `manifest.json` and all extension assets at the archive root).
-2. Go to the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole).
-3. Click **New Item** and upload `Trimmer-Plus.zip`.
+1. Download this repo as ZIP or `git clone` it
+2. Unzip the folder
+3. Open Chrome and go to `chrome://extensions`
+4. Turn ON **Developer mode** (top-right)
+5. Click **Load unpacked**
+6. Select the `Trimmer-Plus` folder (the one with `manifest.json` inside)
+7. Done! Open YouTube, click the extension icon, and start trimming!
+
+## 🛠️ Tech Stack
+
+- HTML
+- CSS
+- JavaScript
+- Chrome Extensions API (Manifest V3)
+- Chrome Side Panel API
+
+## 📁 Project Structure

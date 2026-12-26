@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trimmer-Plus</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="tp-body">
+  <div class="tp-app">
+    <!-- Top Header -->
+    <header class="tp-header">
+      <div class="tp-brand">
+        <span class="tp-logo-dot">▶</span>
+        <span class="tp-brand-name">Trimmer<span class="tp-accent">-Plus</span></span>
+      </div>
+      <div class="tp-live-pills">
+        <span id="pillTrimmer" class="tp-pill tp-pill-idle">Trimmer: Idle</span>
+        <span id="pillExplainer" class="tp-pill tp-pill-off">Explainer: Off</span>
+      </div>
+    </header>
+
+    <!-- Current Video Card -->
+    <section id="videoCard" class="tp-video-card">
+      <img id="videoThumb" class="tp-thumb" src="" alt="Video Thumbnail" />
+      <div class="tp-video-meta">
+        <h2 id="videoTitle" class="tp-video-title">Open a YouTube video to start</h2>
+        <div class="tp-video-times">
+          <span>Current: <strong id="currentTimeLabel">00:00</strong></span>
+          <span>Total: <strong id="totalDurationLabel">00:00</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <div id="notYoutubeBanner" class="tp-banner tp-banner-info hidden">
+      Open any <strong>YouTube video</strong> tab to use Trimmer &amp; Live Explainer.
+    </div>
+
+    <!-- 2-Tab Navigation -->
+    <nav class="tp-tabs" role="tablist">
+      <button id="tabBtnTrimmer" class="tp-tab active" data-tab="trimmer" role="tab" aria-selected="true">
+        ✂️ Trimmer
+      </button>
+      <button id="tabBtnExplainer" class="tp-tab" data-tab="explainer" role="tab" aria-selected="false">
+        📘 Live Explainer
+      </button>
+    </nav>
+
+    <!-- TAB 1: VIDEO TRIMMER -->
+    <main id="tabTrimmer" class="tp-tab-panel active" role="tabpanel">
+      <section class="tp-card">
+        <div class="tp-card-header">
+          <h3>Clip Range</h3>
+          <span id="clipDurationBadge" class="tp-badge">00:30 (30s)</span>
+        </div>
+
+        <!-- Start Time Control -->
+        <div class="tp-control-group">
+          <div class="tp-control-row">
+            <label for="startInput">Start Time (MM:SS)</label>
+            <div class="tp-input-actions">
+              <input id="startInput" type="text" class="tp-time-input" value="00:00" maxlength="7" />
+              <button id="btnSetStart" class="tp-btn tp-btn-ghost" type="button">Set Current as Start</button>
+            </div>
+          </div>
+          <input id="startSlider" type="range" class="tp-slider" min="0" max="100" value="0" step="1" />
+        </div>
+
+        <!-- End Time Control -->
+        <div class="tp-control-group">
+          <div class="tp-control-row">
+            <label for="endInput">End Time (MM:SS)</label>
+            <div class="tp-input-actions">
+              <input id="endInput" type="text" class="tp-time-input" value="00:30" maxlength="7" />
+              <button id="btnSetEnd" class="tp-btn tp-btn-ghost" type="button">Set Current as End</button>
+            </div>
+          </div>
+          <input id="endSlider" type="range" class="tp-slider" min="0" max="100" value="30" step="1" />
+        </div>
+
+        <!-- Validation Warning -->
+        <div id="durationWarning" class="tp-banner tp-banner-warn hidden">
+          Clip duration must be between <strong>30 seconds</strong> and <strong>3 minutes (180s)</strong>.
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="tp-action-row">
+          <button id="btnPreview" class="tp-btn tp-btn-secondary" type="button">
+            ▶ Preview Clip
+          </button>
+          <button id="btnTrim" class="tp-btn tp-btn-red" type="button">
+            ⬇ TRIM &amp; DOWNLOAD
+          </button>
+        </div>
+
+        <!-- Recording Progress -->
+        <div id="trimProgressWrap" class="tp-progress-wrap hidden">
+          <div class="tp-progress-top">
+            <span id="trimProgressText">Recording clip... 0%</span>
+            <button id="btnCancelTrim" class="tp-link-btn" type="button">Cancel</button>
+          </div>
+          <div class="tp-progress-track">
+            <div id="trimProgressBar" class="tp-progress-bar" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="trimStatusMsg" class="tp-status-msg hidden"></div>
+      </section>
+
+      <!-- My Clips History (Last 5) -->
+      <section class="tp-card">
+        <div class="tp-card-header">
+          <h3>My Clips History <span class="tp-muted">(Last 5)</span></h3>
+          <button id="btnClearHistory" class="tp-link-btn" type="button">Clear</button>
+        </div>
+        <div id="clipsHistoryList" class="tp-list">
+          <p class="tp-empty">No clips trimmed yet. Trim a clip to see it here.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: LIVE CAPTIONS EXPLAINER -->
+    <main id="tabExplainer" class="tp-tab-panel hidden" role="tabpanel">
+      <section class="tp-card">
+        <div class="tp-card-header">
+          <div>
+            <h3>Live Captions Explainer</h3>
+            <p class="tp-subtext">Works simultaneously while you trim videos</p>
+          </div>
+          <button id="btnToggleExplainer" class="tp-btn tp-btn-red" type="button">
+            ▶ START
+          </button>
+        </div>
+
+        <div class="tp-caption-box">
+          <div class="tp-caption-label">Live Caption Feed</div>
+          <p id="liveCaptionText" class="tp-caption-text">
+            Click START to capture YouTube captions and detect difficult terminology in real-time.
+          </p>
+        </div>
+      </section>
+
+      <!-- Real-Time Detected Words -->
+      <section class="tp-card">
+        <div class="tp-card-header">
+          <h3>Detected Terminology</h3>
+          <button id="btnClearDetected" class="tp-link-btn" type="button">Clear Feed</button>
+        </div>
+        <div id="detectedWordsList" class="tp-list">
+          <p class="tp-empty">No difficult words detected yet. Start the explainer while a video plays.</p>
+        </div>
+      </section>
+
+      <!-- My Dictionary -->
+      <section class="tp-card">
+        <div class="tp-card-header">
+          <h3>My Dictionary <span id="dictCountBadge" class="tp-badge">0</span></h3>
+        </div>
+        <input
+          id="dictSearchInput"
+          type="search"
+          class="tp-search-input"
+          placeholder="Search saved words or meanings..."
+        />
+        <div id="myDictionaryList" class="tp-list">
+          <p class="tp-empty">Your saved words will appear here.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

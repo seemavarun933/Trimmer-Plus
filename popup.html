@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trimmer-Plus</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="tp-body tp-popup-body">
+  <div class="tp-popup">
+    <div class="tp-header">
+      <div class="tp-brand">
+        <span class="tp-logo-dot">▶</span>
+        <span class="tp-brand-name">Trimmer<span class="tp-accent">-Plus</span></span>
+      </div>
+      <span class="tp-badge">v1.0</span>
+    </div>
+
+    <p class="tp-subtext">
+      Trim YouTube clips (30s–180s) &amp; explain difficult live captions simultaneously.
+    </p>
+
+    <div class="tp-card tp-popup-status">
+      <div class="tp-popup-video" id="popupVideoTitle">Checking active tab...</div>
+      <div class="tp-live-pills">
+        <span id="popupTrimmerPill" class="tp-pill tp-pill-idle">Trimmer: Idle</span>
+        <span id="popupExplainerPill" class="tp-pill tp-pill-off">Explainer: Off</span>
+      </div>
+    </div>
+
+    <button id="btnOpenSidePanel" class="tp-btn tp-btn-red tp-btn-full" type="button">
+      Open Trimmer-Plus Side Panel
+    </button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
